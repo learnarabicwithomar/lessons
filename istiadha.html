@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صَحِّحِ اسْتِعَاذَتَكَ! — Learn Arabic with Omar</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri (for crystal-clear vocalized Arabic) & Tajawal (for comfortable UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'ui': ['Tajawal', 'sans-serif'],
+                        'quran': ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        lavenderBg: '#F4F6FD',
+                        deepIndigo: '#1E1B4B',
+                        royalBlue: '#3730A3',
+                        softViolet: '#6D28D9',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F4F6FD;
+            font-family: 'Tajawal', sans-serif;
+            color: #1E1B4B;
+        }
+        /* Generous line-height so Arabic diacritics (Tashkeel) never clip */
+        .quran-text {
+            font-family: 'Amiri', serif;
+            line-height: 2.15;
+        }
+        /* Highlight pulse animation when jumping from Hero words to Lesson Cards */
+        @keyframes cardPulse {
+            0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.5); transform: scale(1); }
+            50% { box-shadow: 0 0 0 14px rgba(79, 70, 229, 0); transform: scale(1.015); }
+            100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); transform: scale(1); }
+        }
+        .pulse-highlight {
+            animation: cardPulse 0.9s ease-out 2;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-900">
+
+    <!-- Main Container -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+        <!-- =========================================================
+             1. HEADER & BRANDING + 2. INTERACTIVE ISTI'ADHAH HERO CARD
+             ========================================================= -->
+        <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#1E1B4B] via-[#3730A3] to-[#6D28D9] text-white shadow-xl p-6 sm:p-10 text-center">
+            <!-- Subtle decorative ambient orbs -->
+            <div class="absolute -top-14 -right-14 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-16 -left-16 w-56 h-56 bg-sky-300/15 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Brand Pill -->
+            <div class="relative z-10 inline-flex items-center gap-2 bg-white/15 backdrop-blur-md border border-white/25 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-5 shadow-sm">
+                <span>✨</span>
+                <span dir="ltr">Learn Arabic with Omar</span>
+            </div>
+
+            <!-- Main Title & Subtitles -->
+            <h1 class="relative z-10 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-2">
+                صَحِّحِ اسْتِعَاذَتَكَ!
+            </h1>
+            <p class="relative z-10 text-indigo-100 text-base sm:text-lg font-medium mb-1">
+                دَرْسٌ تَفَاعُلِيٌّ لِتَصْحِيحِ أَشْهَرِ أَخْطَاءِ النُّطْقِ فِي الِاسْتِعَاذَةِ
+            </p>
+            <p dir="ltr" class="relative z-10 text-indigo-200/85 text-xs sm:text-sm font-medium mb-7">
+                Interactive Isti'adhah Pronunciation Guide — Level 1 &amp; 2+ Arabic Immersion
+            </p>
+
+            <!-- Interactive Isti'adhah Hero Card -->
+            <div class="relative z-10 bg-white/10 backdrop-blur-md border border-white/25 rounded-2xl p-5 sm:p-7 max-w-3xl mx-auto shadow-inner">
+                <p class="quran-text text-3xl sm:text-4xl md:text-5xl font-bold text-white">
+                    <button type="button" onclick="focusLesson('card-audhu')"
+                        class="inline-block px-3.5 py-1 mx-1 rounded-xl bg-amber-400/25 hover:bg-amber-400/40 border-2 border-amber-300 text-amber-100 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-200"
+                        title="اضْغَطْ لِتَعَلُّمِ قَاعِدَةِ كَلِمَةِ أَعُوذُ">
+                        أَعُوذُ
+                    </button>
+                    <span>بِاللَّهِ مِنَ</span>
+                    <button type="button" onclick="focusLesson('card-shaytan')"
+                        class="inline-block px-3.5 py-1 mx-1 rounded-xl bg-sky-400/25 hover:bg-sky-400/40 border-2 border-sky-300 text-sky-100 transition-all duration-200 cursor-pointer focus:outline-none focus:ring-2 focus:ring-sky-200"
+                        title="اضْغَطْ لِتَعَلُّمِ قَاعِدَةِ كَلِمَةِ الشَّيْطَانِ">
+                        الشَّيْطَانِ
+                    </button>
+                    <span>الرَّجِيمِ</span>
+                </p>
+
+                <div class="mt-4 flex flex-col sm:flex-row items-center justify-center gap-2 text-xs sm:text-sm text-indigo-100">
+                    <span class="bg-white/15 px-3.5 py-1.5 rounded-full font-medium">
+                        👆 اضْغَطْ عَلَى الكَلِمَةِ المُظَلَّلَةِ لِتَعَلُّمِ قَاعِدَةِ نُطْقِهَا
+                    </span>
+                    <span dir="ltr" class="text-indigo-200/80 text-xs">
+                        (Click a highlighted word to jump to its rule)
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- =========================================================
+             3. TWO DETAILED EDUCATIONAL CARDS (RTL: Card 1 RIGHT, Card 2 LEFT)
+             ========================================================= -->
+        <section aria-label="دروس تصحيح النطق" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+
+            <!-- CARD 1 (RIGHT in RTL): أَعُوذُ — مَخْرَجُ حَرْفِ الذَّالِ (ذ) -->
+            <article id="card-audhu" class="bg-white rounded-3xl border border-indigo-100 shadow-md hover:shadow-lg transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-5">
+                    <!-- Card Header -->
+                    <div class="flex items-start justify-between gap-2 border-b border-indigo-50 pb-4">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-[#1E1B4B] flex items-center gap-2.5 leading-snug">
+                            <span class="w-8 h-8 shrink-0 rounded-xl bg-indigo-100 text-[#3730A3] flex items-center justify-center text-base font-extrabold">١</span>
+                            <span>كَلِمَةُ (أَعُوذُ) — مَخْرَجُ حَرْفِ الذَّالِ (ذ)</span>
+                        </h2>
+                        <span dir="ltr" class="shrink-0 text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full">Letter ذ</span>
+                    </div>
+
+                    <!-- Visual Comparison: ❌ أَعُوزُ vs ✅ أَعُوذُ -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="rounded-2xl bg-red-50/80 border border-red-200 p-3.5 text-center">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-red-600 bg-white px-2.5 py-0.5 rounded-full shadow-sm mb-1.5">
+                                ❌ خَطَأٌ
+                            </span>
+                            <p class="quran-text text-3xl sm:text-4xl font-bold text-red-700">
+                                أَعُو<span class="underline decoration-red-400">زُ</span>
+                            </p>
+                            <p dir="ltr" class="text-[11px] text-red-500 font-medium mt-0.5">Like "Z"</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 text-center">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-white px-2.5 py-0.5 rounded-full shadow-sm mb-1.5">
+                                ✅ صَحِيحٌ
+                            </span>
+                            <p class="quran-text text-3xl sm:text-4xl font-bold text-emerald-800">
+                                أَعُو<span class="text-emerald-600 bg-emerald-100 px-1.5 rounded-lg">ذُ</span>
+                            </p>
+                            <p dir="ltr" class="text-[11px] text-emerald-600 font-medium mt-0.5">Soft "Th" (This)</p>
+                        </div>
+                    </div>
+
+                    <!-- Anatomically Accurate Side-Profile SVG for ذ (Tip of tongue gently touching bottom edge of upper front teeth) -->
+                    <div class="bg-[#F4F6FD] rounded-2xl p-4 border border-indigo-100/90 flex flex-col items-center">
+                        <p class="text-xs font-bold text-[#3730A3] mb-2.5">رَسْمٌ تَوْضِيحِيٌّ لِمَخْرَجِ حَرْفِ (ذ) — Articulation Point</p>
+                        <svg viewBox="0 0 280 155" class="w-full max-w-[260px] h-auto" role="img" aria-label="رسم توضيحي جانبي للفم يوضح ملامسة طرف اللسان لأطراف الأسنان العليا بلطف عند نطق حرف الذال">
+                            <rect x="0" y="0" width="280" height="155" rx="16" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.5"/>
+
+                            <!-- Head / Face Side Profile (Facing Left) -->
+                            <path d="M 118 14 C 106 24, 92 40, 82 54 C 76 62, 79 68, 89 71 C 83 75, 81 82, 87 86 C 82 92, 84 100, 91 104 C 87 116, 97 132, 120 140 L 250 140 L 250 14 Z" fill="#EEF2FF" stroke="#4338CA" stroke-width="2.2" stroke-linejoin="round"/>
+
+                            <!-- Oral Cavity Background -->
+                            <path d="M 92 73 C 115 62, 155 58, 185 68 C 202 74, 208 92, 198 108 C 185 122, 145 124, 102 114 C 95 110, 90 95, 92 73 Z" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="1.5"/>
+
+                            <!-- Upper Palate Arch -->
+                            <path d="M 106 67 C 135 58, 168 60, 188 70" fill="none" stroke="#6366F1" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Upper Front Tooth (الثنايا العليا) -->
+                            <path d="M 98 69 L 109 69 L 108 87 C 108 89, 105 90, 102 90 C 99 90, 97 88, 97 86 Z" fill="#FFFFFF" stroke="#312E81" stroke-width="2"/>
+
+                            <!-- Lower Front Tooth (الثنايا السفلى) -->
+                            <path d="M 101 102 L 111 102 L 110 116 L 101 115 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+
+                            <!-- Tongue: Tip gently touching bottom edge of upper front tooth (NOT sticking out) -->
+                            <path d="M 192 112 C 175 118, 142 114, 120 102 C 110 96, 103 93, 100 91 C 99 90, 100 88, 103 88 C 112 88, 126 92, 145 96 C 166 100, 182 98, 195 103 Z" fill="#F472B6" stroke="#BE185D" stroke-width="2" stroke-linejoin="round"/>
+
+                            <!-- Contact Point Highlight Glow (Bottom edge of upper front teeth) -->
+                            <circle cx="101" cy="89" r="6" fill="#10B981" fill-opacity="0.3" stroke="#059669" stroke-width="1.8"/>
+
+                            <!-- Gentle Airflow Arrows -->
+                            <path d="M 80 89 L 58 89" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 3"/>
+                            <path d="M 62 85 L 55 89 L 62 93" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                            <!-- Labels -->
+                            <text x="155" y="34" font-family="Tajawal, sans-serif" font-size="11" font-weight="700" fill="#312E81" text-anchor="middle">أَطْرَافُ الأَسْنَانِ العُلْيَا</text>
+                            <line x1="125" y1="39" x2="105" y2="66" stroke="#4F46E5" stroke-width="1.4" stroke-dasharray="2 2"/>
+
+                            <text x="165" y="133" font-family="Tajawal, sans-serif" font-size="11" font-weight="700" fill="#BE185D" text-anchor="middle">طَرَفُ اللِّسَانِ يَلْمِسُهَا بِلُطْفٍ</text>
+                            <line x1="125" y1="126" x2="105" y2="95" stroke="#BE185D" stroke-width="1.4" stroke-dasharray="2 2"/>
+                        </svg>
+                    </div>
+
+                    <!-- Vocalized Arabic Explanation + Subtle English Hint -->
+                    <div class="bg-indigo-50/60 rounded-2xl p-4 border border-indigo-100">
+                        <p class="text-sm sm:text-base font-bold text-[#1E1B4B] leading-relaxed">
+                            💡 ضَعْ طَرَفَ لِسَانِكَ عَلَى أَطْرَافِ أَسْنَانِكَ العُلْيَا بِلُطْفٍ.
+                        </p>
+                        <p dir="ltr" class="text-xs text-indigo-600/85 mt-1 font-medium">
+                            (Tip of tongue gently on upper front teeth, not "Z")
+                        </p>
+                    </div>
+
+                    <!-- Minimal Pairs Chips (الأَزْوَاجُ الصُّغْرَى) -->
+                    <div>
+                        <p class="text-xs font-extrabold text-[#3730A3] mb-2.5 flex items-center gap-1.5">
+                            <span>🔄</span>
+                            <span>الأَزْوَاجُ الصُّغْرَى (قَارِنْ بَيْنَ الصَّوْتَيْنِ):</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">أَعُوذُ</span> / <span class="text-red-600">أَعُوزُ</span>
+                            </button>
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">ذَلَّ</span> / <span class="text-red-600">زَلَّ</span>
+                            </button>
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">ذَارَ</span> / <span class="text-red-600">زَارَ</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEACHER AUDIO BOX for أَعُوذُ (NO TTS - Upload or Record) -->
+                <div class="rounded-2xl bg-slate-50 border border-indigo-100 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-[#1E1B4B]">🎙️ صَوْتُ المُعَلِّمِ لِكَلِمَةِ (أَعُوذُ)</span>
+                        <span id="teacher-badge-audhu" class="text-[11px] font-bold text-indigo-600 bg-indigo-100/80 px-2.5 py-0.5 rounded-full">بِانْتِظَارِ الصَّوْتِ</span>
+                    </div>
+
+                    <p id="teacher-prompt-audhu" class="text-xs text-slate-600 leading-relaxed">
+                        ارْفَعْ مَلَفّاً صَوْتِيّاً أَوْ سَجِّلْ نُطْقَكَ الصَّحِيحَ لِكَلِمَةِ <strong>(أَعُوذُ)</strong> لِيَسْتَمِعَ إِلَيْهِ الطَّالِبُ.
+                    </p>
+
+                    <!-- Player (visible when audio is uploaded/recorded) -->
+                    <div id="teacher-player-audhu" class="hidden space-y-2">
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="teacher-play-btn-audhu" onclick="toggleTeacherAudio('audhu')"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🎧</span>
+                                <span>اسْتَمِعْ إِلَى صَوْتِ المُعَلِّمِ</span>
+                            </button>
+                            <button type="button" onclick="resetTeacherAudio('audhu')" title="مَسْحٌ أَوْ إِعَادَةُ التَّسْجِيلِ"
+                                class="py-2.5 px-3 rounded-xl bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 text-xs font-bold transition cursor-pointer">
+                                🗑️ مَسْحٌ
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 px-1" dir="ltr">
+                            <span id="teacher-meta-audhu">Ready</span>
+                            <span id="teacher-time-audhu">0:00 / 0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Upload & Record Buttons -->
+                    <div id="teacher-controls-audhu" class="flex flex-wrap items-center gap-2">
+                        <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white hover:bg-indigo-50 text-[#3730A3] border border-indigo-200 text-xs font-bold cursor-pointer transition">
+                            <span>📂</span>
+                            <span>رَفْعُ صَوْتٍ (MP3/WAV)</span>
+                            <input type="file" accept="audio/*,.mp3,.wav,.m4a" class="hidden" onchange="handleTeacherUpload(event, 'audhu')">
+                        </label>
+                        <button type="button" id="teacher-rec-btn-audhu" onclick="toggleTeacherRecording('audhu')"
+                            class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-indigo-100/70 hover:bg-indigo-200/70 text-[#1E1B4B] border border-indigo-200 text-xs font-bold cursor-pointer transition">
+                            <span>🎤</span>
+                            <span>تَسْجِيلٌ مُبَاشِرٌ</span>
+                        </button>
+                    </div>
+                    <p id="teacher-status-audhu" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"></p>
+                    <audio id="teacher-audio-el-audhu" class="hidden"></audio>
+                </div>
+            </article>
+
+            <!-- CARD 2 (LEFT in RTL): الشَّيْطَانِ — تَفْخِيمُ حَرْفِ الطَّاءِ (ط) -->
+            <article id="card-shaytan" class="bg-white rounded-3xl border border-indigo-100 shadow-md hover:shadow-lg transition-all duration-300 p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                <div class="space-y-5">
+                    <!-- Card Header -->
+                    <div class="flex items-start justify-between gap-2 border-b border-indigo-50 pb-4">
+                        <h2 class="text-lg sm:text-xl font-extrabold text-[#1E1B4B] flex items-center gap-2.5 leading-snug">
+                            <span class="w-8 h-8 shrink-0 rounded-xl bg-purple-100 text-[#6D28D9] flex items-center justify-center text-base font-extrabold">٢</span>
+                            <span>كَلِمَةُ (الشَّيْطَانِ) — تَفْخِيمُ حَرْفِ الطَّاءِ (ط)</span>
+                        </h2>
+                        <span dir="ltr" class="shrink-0 text-[11px] font-bold text-purple-600 bg-purple-50 px-2.5 py-1 rounded-full">Letter ط</span>
+                    </div>
+
+                    <!-- Visual Comparison: ❌ الشَّيْتَانِ vs ✅ الشَّيْطَانِ -->
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="rounded-2xl bg-red-50/80 border border-red-200 p-3.5 text-center">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-red-600 bg-white px-2.5 py-0.5 rounded-full shadow-sm mb-1.5">
+                                ❌ خَطَأٌ
+                            </span>
+                            <p class="quran-text text-3xl sm:text-4xl font-bold text-red-700">
+                                الشَّيْ<span class="underline decoration-red-400">تَ</span>انِ
+                            </p>
+                            <p dir="ltr" class="text-[11px] text-red-500 font-medium mt-0.5">Light "T"</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-emerald-50/80 border border-emerald-200 p-3.5 text-center">
+                            <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-white px-2.5 py-0.5 rounded-full shadow-sm mb-1.5">
+                                ✅ صَحِيحٌ
+                            </span>
+                            <p class="quran-text text-3xl sm:text-4xl font-bold text-emerald-800">
+                                الشَّيْ<span class="text-emerald-600 bg-emerald-100 px-1.5 rounded-lg">طَ</span>انِ
+                            </p>
+                            <p dir="ltr" class="text-[11px] text-emerald-600 font-medium mt-0.5">Heavy Emphatic "T"</p>
+                        </div>
+                    </div>
+
+                    <!-- Clean SVG Soundwave / Acoustic Comparison: Heavy ط vs Light ت -->
+                    <div class="bg-[#F4F6FD] rounded-2xl p-4 border border-indigo-100/90 flex flex-col items-center">
+                        <p class="text-xs font-bold text-[#6D28D9] mb-2.5">مُقَارَنَةُ قُوَّةِ الصَّوْتِ — Acoustic Strength</p>
+                        <svg viewBox="0 0 280 155" class="w-full max-w-[260px] h-auto" role="img" aria-label="مقارنة الموجة الصوتية القوية المفخمة لحرف الطاء مقابل الموجة الخفيفة لحرف التاء">
+                            <rect x="0" y="0" width="280" height="155" rx="16" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.5"/>
+
+                            <!-- Row 1: Heavy Emphatic ط -->
+                            <rect x="12" y="14" width="256" height="58" rx="12" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1.2"/>
+                            <text x="242" y="49" font-family="Amiri, serif" font-size="28" font-weight="700" fill="#3730A3" text-anchor="middle">ط</text>
+                            <text x="195" y="34" font-family="Tajawal, sans-serif" font-size="11" font-weight="800" fill="#3730A3" text-anchor="middle">مُفَخَّمٌ وَقَوِيٌّ</text>
+                            <text x="195" y="52" font-family="Tajawal, sans-serif" font-size="9.5" font-weight="600" fill="#6D28D9" text-anchor="middle">Heavy &amp; Deep</text>
+                            <!-- Strong, thick deep purple-blue soundwave -->
+                            <path d="M 24 43 Q 34 18, 44 43 T 64 43 T 84 43 T 104 43 T 124 43 T 144 43" fill="none" stroke="#4F46E5" stroke-width="4.2" stroke-linecap="round"/>
+
+                            <!-- Row 2: Light ت -->
+                            <rect x="12" y="84" width="256" height="58" rx="12" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+                            <text x="242" y="119" font-family="Amiri, serif" font-size="26" font-weight="700" fill="#94A3B8" text-anchor="middle">ت</text>
+                            <text x="195" y="104" font-family="Tajawal, sans-serif" font-size="11" font-weight="700" fill="#64748B" text-anchor="middle">مُرَقَّقٌ وَخَفِيفٌ</text>
+                            <text x="195" y="122" font-family="Tajawal, sans-serif" font-size="9.5" font-weight="500" fill="#94A3B8" text-anchor="middle">Light &amp; Soft</text>
+                            <!-- Thin, soft pale soundwave -->
+                            <path d="M 24 113 Q 34 105, 44 113 T 64 113 T 84 113 T 104 113 T 124 113 T 144 113" fill="none" stroke="#A5B4FC" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- Vocalized Arabic Explanation + Subtle English Hint -->
+                    <div class="bg-purple-50/60 rounded-2xl p-4 border border-purple-100">
+                        <p class="text-sm sm:text-base font-bold text-[#1E1B4B] leading-relaxed">
+                            💡 حَرْفُ (ط) مُفَخَّمٌ وَقَوِيٌّ يَمْلَأُ الفَمَ، وَلَيْسَ خَفِيفاً مِثْلَ (ت).
+                        </p>
+                        <p dir="ltr" class="text-xs text-purple-600/85 mt-1 font-medium">
+                            (Heavy emphatic "T", not light "T")
+                        </p>
+                    </div>
+
+                    <!-- Minimal Pairs Chips (الأَزْوَاجُ الصُّغْرَى) -->
+                    <div>
+                        <p class="text-xs font-extrabold text-[#6D28D9] mb-2.5 flex items-center gap-1.5">
+                            <span>🔄</span>
+                            <span>الأَزْوَاجُ الصُّغْرَى (قَارِنْ بَيْنَ الصَّوْتَيْنِ):</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">الشَّيْطَانِ</span> / <span class="text-red-600">الشَّيْتَانِ</span>
+                            </button>
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">طَابَ</span> / <span class="text-red-600">تَابَ</span>
+                            </button>
+                            <button type="button" onclick="highlightChip(this)" class="quran-text text-lg font-bold px-3.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-[#1E1B4B] transition cursor-pointer">
+                                <span class="text-emerald-700">طِين</span> / <span class="text-red-600">تِين</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEACHER AUDIO BOX for الشَّيْطَانِ (NO TTS - Upload or Record) -->
+                <div class="rounded-2xl bg-slate-50 border border-purple-100 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-[#1E1B4B]">🎙️ صَوْتُ المُعَلِّمِ لِكَلِمَةِ (الشَّيْطَانِ)</span>
+                        <span id="teacher-badge-shaytan" class="text-[11px] font-bold text-purple-600 bg-purple-100/80 px-2.5 py-0.5 rounded-full">بِانْتِظَارِ الصَّوْتِ</span>
+                    </div>
+
+                    <p id="teacher-prompt-shaytan" class="text-xs text-slate-600 leading-relaxed">
+                        ارْفَعْ مَلَفّاً صَوْتِيّاً أَوْ سَجِّلْ نُطْقَكَ الصَّحِيحَ لِكَلِمَةِ <strong>(الشَّيْطَانِ)</strong> لِيَسْتَمِعَ إِلَيْهِ الطَّالِبُ.
+                    </p>
+
+                    <!-- Player (visible when audio is uploaded/recorded) -->
+                    <div id="teacher-player-shaytan" class="hidden space-y-2">
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="teacher-play-btn-shaytan" onclick="toggleTeacherAudio('shaytan')"
+                                class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>🎧</span>
+                                <span>اسْتَمِعْ إِلَى صَوْتِ المُعَلِّمِ</span>
+                            </button>
+                            <button type="button" onclick="resetTeacherAudio('shaytan')" title="مَسْحٌ أَوْ إِعَادَةُ التَّسْجِيلِ"
+                                class="py-2.5 px-3 rounded-xl bg-white hover:bg-red-50 text-slate-600 hover:text-red-600 border border-slate-200 text-xs font-bold transition cursor-pointer">
+                                🗑️ مَسْحٌ
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] font-semibold text-slate-500 px-1" dir="ltr">
+                            <span id="teacher-meta-shaytan">Ready</span>
+                            <span id="teacher-time-shaytan">0:00 / 0:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Upload & Record Buttons -->
+                    <div id="teacher-controls-shaytan" class="flex flex-wrap items-center gap-2">
+                        <label class="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white hover:bg-purple-50 text-[#6D28D9] border border-purple-200 text-xs font-bold cursor-pointer transition">
+                            <span>📂</span>
+                            <span>رَفْعُ صَوْتٍ (MP3/WAV)</span>
+                            <input type="file" accept="audio/*,.mp3,.wav,.m4a" class="hidden" onchange="handleTeacherUpload(event, 'shaytan')">
+                        </label>
+                        <button type="button" id="teacher-rec-btn-shaytan" onclick="toggleTeacherRecording('shaytan')"
+                            class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-purple-100/70 hover:bg-purple-200/70 text-[#1E1B4B] border border-purple-200 text-xs font-bold cursor-pointer transition">
+                            <span>🎤</span>
+                            <span>تَسْجِيلٌ مُبَاشِرٌ</span>
+                        </button>
+                    </div>
+                    <p id="teacher-status-shaytan" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2"></p>
+                    <audio id="teacher-audio-el-shaytan" class="hidden"></audio>
+                </div>
+            </article>
+        </section>
+
+        <!-- =========================================================
+             4. LISTENING & 3x REPETITION STATION WITH SHEIKH AL-HUSARY
+             ========================================================= -->
+        <section class="bg-white rounded-3xl border border-indigo-100 shadow-md p-6 sm:p-8">
+            <div class="text-center max-w-2xl mx-auto mb-6">
+                <span class="inline-block bg-indigo-100 text-[#3730A3] text-xs font-extrabold px-4 py-1.5 rounded-full mb-3">
+                    مَحَطَّةُ الِاسْتِمَاعِ وَالتَّكْرَارِ ٣ مَرَّاتٍ
+                </span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E1B4B] leading-relaxed">
+                    🎧 اسْتَمِعْ وَكَرِّرْ ٣ مَرَّاتٍ بِبُطْءٍ وَتَرْكِيزٍ!
+                </h2>
+                <p class="text-sm font-bold text-[#6D28D9] mt-1">
+                    تِلَاوَةُ الشَّيْخِ مَحْمُود خَلِيل الحُصَرِيِّ (رَحِمَهُ اللَّهُ)
+                </p>
+                <p dir="ltr" class="text-xs text-indigo-500/90 mt-0.5">
+                    Listen to Sheikh Mahmoud Khalil Al-Husary and repeat 3 times
+                </p>
+            </div>
+
+            <!-- Built-in Sheikh Al-Husary Audio Player -->
+            <div class="bg-gradient-to-br from-[#F4F6FD] to-indigo-50/80 rounded-2xl p-5 sm:p-6 border border-indigo-100 max-w-2xl mx-auto space-y-5">
+                <!-- HTML5 Audio with Two Direct Fallbacks -->
+                <audio id="husary-audio" preload="metadata">
+                    <source src="https://everyayah.com/data/Husary_128kbps/audhubillah.mp3" type="audio/mpeg">
+                    <source src="https://everyayah.com/data/audhubillah.mp3" type="audio/mpeg">
+                </audio>
+
+                <!-- Primary Controls Row -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <!-- Large Play/Pause Button -->
+                    <button type="button" id="husary-play-btn" onclick="toggleHusaryPlay()"
+                        class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#3730A3] to-[#6D28D9] hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 cursor-pointer min-w-[165px]">
+                        <span id="husary-play-icon">▶️</span>
+                        <span id="husary-play-text">تَشْغِيلُ التِّلَاوَةِ</span>
+                    </button>
+
+                    <!-- Loop / Repeat Toggle -->
+                    <button type="button" id="husary-loop-btn" onclick="toggleHusaryLoop()"
+                        class="px-4 py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-[#1E1B4B] border border-indigo-200 font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                        <span>🔁</span>
+                        <span id="husary-loop-label">تَكْرَارٌ: مُغْلَقٌ</span>
+                    </button>
+
+                    <!-- Speed Selector (0.75x بَطِيء / 1.0x طَبِيعِي) -->
+                    <div class="inline-flex rounded-2xl bg-white border border-indigo-200 p-1 shadow-sm">
+                        <button type="button" id="speed-slow-btn" onclick="setHusarySpeed(0.75)"
+                            class="px-3 py-2 rounded-xl text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition cursor-pointer">
+                            🐢 0.75x بَطِيء
+                        </button>
+                        <button type="button" id="speed-normal-btn" onclick="setHusarySpeed(1.0)"
+                            class="px-3 py-2 rounded-xl text-xs font-bold bg-[#3730A3] text-white transition cursor-pointer">
+                            1.0x طَبِيعِي
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Progress Bar -->
+                <div class="space-y-1.5">
+                    <div id="husary-progress-track" onclick="seekHusary(event)"
+                        class="w-full h-3.5 bg-indigo-200/70 rounded-full overflow-hidden cursor-pointer relative">
+                        <div id="husary-progress-fill" class="h-full bg-gradient-to-r from-[#3730A3] to-[#6D28D9] w-0 rounded-full transition-all duration-150"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-indigo-700/80" dir="ltr">
+                        <span id="husary-current-time">0:00</span>
+                        <span id="husary-duration">0:00</span>
+                    </div>
+                </div>
+
+                <!-- Status Message -->
+                <p id="husary-status" class="hidden text-center text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl py-2 px-3"></p>
+
+                <!-- Subtle Secondary Offline Upload Button -->
+                <div class="text-center">
+                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 hover:text-indigo-900 underline cursor-pointer">
+                        <span>📂 رَفْعُ مَلَفٍّ صَوْتِيٍّ بَدِيلٍ</span>
+                        <input type="file" accept="audio/*" class="hidden" onchange="loadLocalHusaryFallback(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- Interactive 3-Star Repetition Tracker -->
+            <div class="mt-7 text-center">
+                <p class="text-sm sm:text-base font-extrabold text-[#1E1B4B] mb-1">
+                    تَتَبُّعُ التَّكْرَارِ ٣ مَرَّاتٍ
+                </p>
+                <p class="text-xs text-indigo-600/85 mb-4">
+                    تُضِيءُ النُّجُومُ تِلْقَائِيّاً بَعْدَ كُلِّ اسْتِمَاعٍ (أَوِ اضْغَطْ عَلَيْهَا بِنَفْسِكَ بَعْدَ القِرَاءَةِ)
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+                    <button type="button" id="star-btn-1" onclick="toggleStar(1)"
+                        class="px-5 py-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-[#1E1B4B] font-bold text-base transition-all duration-200 hover:border-[#4F46E5] cursor-pointer min-w-[125px]">
+                        ☆ المَرَّةُ ١
+                    </button>
+                    <button type="button" id="star-btn-2" onclick="toggleStar(2)"
+                        class="px-5 py-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-[#1E1B4B] font-bold text-base transition-all duration-200 hover:border-[#4F46E5] cursor-pointer min-w-[125px]">
+                        ☆ المَرَّةُ ٢
+                    </button>
+                    <button type="button" id="star-btn-3" onclick="toggleStar(3)"
+                        class="px-5 py-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-[#1E1B4B] font-bold text-base transition-all duration-200 hover:border-[#4F46E5] cursor-pointer min-w-[125px]">
+                        ☆ المَرَّةُ ٣
+                    </button>
+                </div>
+
+                <!-- Encouraging Feedback -->
+                <p id="star-feedback" class="mt-4 text-sm font-bold text-indigo-700 min-h-[24px]"></p>
+
+                <!-- Celebratory Completion Banner at 3/3 -->
+                <div id="star-celebration" class="hidden mt-4 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 max-w-md mx-auto shadow-sm">
+                    <p class="text-lg font-extrabold">مُمْتَازٌ! أَتْمَمْتَ التَّكْرَارَ ٣ مَرَّاتٍ ⭐⭐⭐</p>
+                    <p dir="ltr" class="text-xs font-semibold text-emerald-600 mt-1">Awesome! You completed all 3 repetitions.</p>
+                </div>
+
+                <button type="button" onclick="resetStars()" class="mt-3 text-xs font-bold text-indigo-500 hover:text-indigo-800 underline cursor-pointer">
+                    إِعَادَةُ النُّجُومِ (Reset)
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. INTERACTIVE QUICK QUIZ (4 QUESTIONS + PROGRESS + CTA)
+             ========================================================= -->
+        <section class="bg-white rounded-3xl border border-indigo-100 shadow-md p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-indigo-50 pb-4 mb-6">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E1B4B]">📝 اخْتِبَارٌ تَفَاعُلِيٌّ سَرِيعٌ</h2>
+                    <p dir="ltr" class="text-xs text-indigo-500 font-medium">Quick 4-Question Self-Check</p>
+                </div>
+                <span id="quiz-progress-badge" class="bg-indigo-100 text-[#3730A3] px-4 py-1.5 rounded-full text-sm font-extrabold">
+                    السُّؤَالُ ١ مِنْ ٤
+                </span>
+            </div>
+
+            <!-- Active Question Area -->
+            <div id="quiz-active-box" class="max-w-2xl mx-auto space-y-5">
+                <h3 id="quiz-question-text" class="text-lg sm:text-xl font-extrabold text-[#1E1B4B] leading-relaxed"></h3>
+                <div id="quiz-options-box" class="space-y-3"></div>
+                <div id="quiz-feedback-box" class="hidden rounded-2xl p-4 text-sm font-bold leading-relaxed"></div>
+                <div class="flex justify-end pt-2">
+                    <button type="button" id="quiz-next-btn" onclick="nextQuizQuestion()"
+                        class="hidden px-6 py-3 rounded-2xl bg-gradient-to-r from-[#3730A3] to-[#6D28D9] hover:opacity-95 text-white font-bold text-sm shadow-md transition cursor-pointer">
+                        السُّؤَالُ التَّالِي ⬅️
+                    </button>
+                </div>
+            </div>
+
+            <!-- Final Interactive Result Card -->
+            <div id="quiz-result-box" class="hidden max-w-2xl mx-auto text-center space-y-5">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-indigo-100 text-[#3730A3] text-3xl font-extrabold shadow-inner">
+                    <span id="final-score-num">0</span>/4
+                </div>
+                <h3 id="final-eval-title" class="text-2xl font-extrabold text-[#1E1B4B]"></h3>
+                <p id="final-eval-desc" class="text-sm sm:text-base text-slate-600 font-medium"></p>
+
+                <button type="button" onclick="restartQuiz()"
+                    class="px-6 py-3 rounded-2xl bg-indigo-100 hover:bg-indigo-200 text-[#3730A3] font-extrabold text-sm transition cursor-pointer">
+                    🔄 أَعِدِ الِاخْتِبَارَ
+                </button>
+
+                <!-- Professional CTA Box -->
+                <div class="mt-6 rounded-2xl bg-gradient-to-r from-[#1E1B4B] via-[#3730A3] to-[#6D28D9] text-white p-5 sm:p-6 shadow-lg">
+                    <p class="text-base sm:text-lg font-extrabold leading-relaxed">
+                        هَلْ تُرِيدُ تَصْحِيحَ سُورَةِ الفَاتِحَةِ فِي حِصَصٍ تَفَاعُلِيَّةٍ؟ تَوَاصَلْ مَعَ الأُسْتَاذِ عُمَرَ!
+                    </p>
+                    <p dir="ltr" class="text-xs sm:text-sm text-indigo-200 mt-1.5 font-semibold">
+                        DM Learn Arabic with Omar — 1-on-1 Arabic &amp; Quran Immersion Lessons
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. FOOTER
+             ========================================================= -->
+        <footer class="rounded-3xl bg-[#1E1B4B] text-white p-6 sm:p-8 text-center shadow-lg space-y-2">
+            <div class="inline-flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full text-sm font-bold">
+                <span>📖</span>
+                <span dir="ltr">Learn Arabic with Omar</span>
+            </div>
+            <p class="text-xs sm:text-sm text-indigo-200">
+                تِلَاوَةُ الِاسْتِعَاذَةِ بِصَوْتِ الشَّيْخِ مَحْمُود خَلِيل الحُصَرِيِّ (رَحِمَهُ اللَّهُ)
+            </p>
+            <p dir="ltr" class="text-xs text-indigo-300/80">
+                © Learn Arabic with Omar — Interactive Quran &amp; Arabic Learning
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT LOGIC (NO alert(), NO SpeechSynthesis/TTS)
+         ========================================================= -->
+    <script>
+        /* ---------------------------------------------------------
+           1. Hero Word Smooth Scroll & Card Pulse Highlight
+           --------------------------------------------------------- */
+        function focusLesson(cardId) {
+            const card = document.getElementById(cardId);
+            if (!card) return;
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            card.classList.remove('pulse-highlight');
+            void card.offsetWidth; // Reflow to restart animation
+            card.classList.add('pulse-highlight');
+        }
+
+        function highlightChip(btn) {
+            btn.classList.add('ring-2', 'ring-indigo-500', 'scale-105');
+            setTimeout(() => {
+                btn.classList.remove('ring-2', 'ring-indigo-500', 'scale-105');
+            }, 450);
+        }
+
+        /* ---------------------------------------------------------
+           2. Helper: Format Time (mm:ss)
+           --------------------------------------------------------- */
+        function formatTime(sec) {
+            if (isNaN(sec) || !isFinite(sec)) return '0:00';
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return m + ':' + (s < 10 ? '0' : '') + s;
+        }
+
+        /* ---------------------------------------------------------
+           3. Teacher Custom Audio (Upload + MediaRecorder)
+           --------------------------------------------------------- */
+        const teacherRecorders = {};
+        const teacherChunks = {};
+
+        function setTeacherAudioReady(wordKey, url, metaLabel) {
+            const audioEl = document.getElementById('teacher-audio-el-' + wordKey);
+            const playerBox = document.getElementById('teacher-player-' + wordKey);
+            const controlsBox = document.getElementById('teacher-controls-' + wordKey);
+            const promptEl = document.getElementById('teacher-prompt-' + wordKey);
+            const badgeEl = document.getElementById('teacher-badge-' + wordKey);
+            const statusEl = document.getElementById('teacher-status-' + wordKey);
+            const metaEl = document.getElementById('teacher-meta-' + wordKey);
+            const timeEl = document.getElementById('teacher-time-' + wordKey);
+
+            audioEl.src = url;
+            audioEl.load();
+
+            audioEl.onloadedmetadata = () => {
+                timeEl.textContent = '0:00 / ' + formatTime(audioEl.duration);
+            };
+            audioEl.ontimeupdate = () => {
+                timeEl.textContent = formatTime(audioEl.currentTime) + ' / ' + formatTime(audioEl.duration);
+            };
+            audioEl.onended = () => {
+                updateTeacherPlayBtn(wordKey, false);
+            };
+
+            metaEl.textContent = metaLabel || 'Audio Ready';
+            playerBox.classList.remove('hidden');
+            controlsBox.classList.add('hidden');
+            promptEl.classList.add('hidden');
+            statusEl.classList.add('hidden');
+
+            badgeEl.textContent = 'صَوْتُ المُعَلِّمِ جَاهِزٌ ✅';
+            badgeEl.className = 'text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full';
+        }
+
+        function handleTeacherUpload(event, wordKey) {
+            const file = event.target.files[0];
+            if (!file) return;
+            try {
+                const url = URL.createObjectURL(file);
+                setTeacherAudioReady(wordKey, url, file.name);
+            } catch (e) {
+                const statusEl = document.getElementById('teacher-status-' + wordKey);
+                statusEl.textContent = '⚠️ تَعَذَّرَ تَحْمِيلُ المَلَفِّ الصَّوْتِيِّ.';
+                statusEl.classList.remove('hidden');
+            }
+        }
+
+        function updateTeacherPlayBtn(wordKey, isPlaying) {
+            const btn = document.getElementById('teacher-play-btn-' + wordKey);
+            if (!btn) return;
+            btn.innerHTML = isPlaying
+                ? '<span>⏸️</span><span>إِيقَافٌ مُؤَقَّتٌ</span>'
+                : '<span>🎧</span><span>اسْتَمِعْ إِلَى صَوْتِ المُعَلِّمِ</span>';
+        }
+
+        function toggleTeacherAudio(wordKey) {
+            const audioEl = document.getElementById('teacher-audio-el-' + wordKey);
+            if (!audioEl || !audioEl.src) return;
+            if (audioEl.paused) {
+                audioEl.play().then(() => updateTeacherPlayBtn(wordKey, true)).catch(() => {});
+            } else {
+                audioEl.pause();
+                updateTeacherPlayBtn(wordKey, false);
+            }
+        }
+
+        function resetTeacherAudio(wordKey) {
+            const audioEl = document.getElementById('teacher-audio-el-' + wordKey);
+            audioEl.pause();
+            audioEl.removeAttribute('src');
+            updateTeacherPlayBtn(wordKey, false);
+
+            document.getElementById('teacher-player-' + wordKey).classList.add('hidden');
+            document.getElementById('teacher-controls-' + wordKey).classList.remove('hidden');
+            document.getElementById('teacher-prompt-' + wordKey).classList.remove('hidden');
+
+            const badgeEl = document.getElementById('teacher-badge-' + wordKey);
+            badgeEl.textContent = 'بِانْتِظَارِ الصَّوْتِ';
+            badgeEl.className = 'text-[11px] font-bold text-indigo-600 bg-indigo-100/80 px-2.5 py-0.5 rounded-full';
+        }
+
+        async function toggleTeacherRecording(wordKey) {
+            const recBtn = document.getElementById('teacher-rec-btn-' + wordKey);
+            const statusEl = document.getElementById('teacher-status-' + wordKey);
+
+            // Stop active recording
+            if (teacherRecorders[wordKey] && teacherRecorders[wordKey].state === 'recording') {
+                teacherRecorders[wordKey].stop();
+                recBtn.innerHTML = '<span>🎤</span><span>تَسْجِيلٌ مُبَاشِرٌ</span>';
+                recBtn.className = 'inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-indigo-100/70 hover:bg-indigo-200/70 text-[#1E1B4B] border border-indigo-200 text-xs font-bold cursor-pointer transition';
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                statusEl.textContent = '⚠️ التَّسْجِيلُ غَيْرُ مَدْعُومٍ فِي هَذَا المُتَصَفِّحِ. يُمْكِنُكَ رَفْعُ مَلَفٍّ صَوْتِيٍّ بَدَلاً مِنْ ذَلِكَ.';
+                statusEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                const recorder = new MediaRecorder(stream);
+                teacherChunks[wordKey] = [];
+
+                recorder.ondataavailable = e => {
+                    if (e.data.size > 0) teacherChunks[wordKey].push(e.data);
+                };
+
+                recorder.onstop = () => {
+                    const blob = new Blob(teacherChunks[wordKey], { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
+                    stream.getTracks().forEach(track => track.stop());
+                    setTeacherAudioReady(wordKey, url, 'Recorded Audio');
+                };
+
+                teacherRecorders[wordKey] = recorder;
+                recorder.start();
+
+                statusEl.textContent = '🔴 جَارِي التَّسْجِيلُ الآنَ... اضْغَطْ عَلَى «إِيقَافُ التَّسْجِيلِ» عِنْدَ الِانْتِهَاءِ.';
+                statusEl.classList.remove('hidden');
+                recBtn.innerHTML = '<span>⏹️</span><span>إِيقَافُ التَّسْجِيلِ</span>';
+                recBtn.className = 'inline-flex items-center justify-center gap-1.5 py-2.5 px-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white border border-red-700 text-xs font-bold cursor-pointer transition';
+            } catch (err) {
+                statusEl.textContent = '⚠️ لَمْ يَتِمَّ السَّمَاحُ بِالوُصُولِ إِلَى المِيكْرُوفُونِ.';
+                statusEl.classList.remove('hidden');
+            }
+        }
+
+        /* ---------------------------------------------------------
+           4. Sheikh Al-Husary Built-in Audio Player + 3-Star Tracker
+           --------------------------------------------------------- */
+        const husaryAudio = document.getElementById('husary-audio');
+        let isLoopEnabled = false;
+        const completedStars = new Set();
+
+        function updateHusaryPlayUI(isPlaying) {
+            document.getElementById('husary-play-icon').textContent = isPlaying ? '⏸️' : '▶️';
+            document.getElementById('husary-play-text').textContent = isPlaying ? 'إِيقَافٌ مُؤَقَّتٌ' : 'تَشْغِيلُ التِّلَاوَةِ';
+        }
+
+        function toggleHusaryPlay() {
+            const statusEl = document.getElementById('husary-status');
+            statusEl.classList.add('hidden');
+            if (husaryAudio.paused) {
+                husaryAudio.play().then(() => {
+                    updateHusaryPlayUI(true);
+                }).catch(() => {
+                    statusEl.textContent = '⚠️ تَعَذَّرَ تَشْغِيلُ التِّلَاوَةِ مُبَاشَرَةً. تَأَكَّدْ مِنَ الإِنْتَرْنِت أَوِ اسْتَخْدِمْ «رَفْعُ مَلَفٍّ صَوْتِيٍّ بَدِيلٍ».';
+                    statusEl.classList.remove('hidden');
+                    updateHusaryPlayUI(false);
+                });
+            } else {
+                husaryAudio.pause();
+                updateHusaryPlayUI(false);
+            }
+        }
+
+        function toggleHusaryLoop() {
+            isLoopEnabled = !isLoopEnabled;
+            husaryAudio.loop = isLoopEnabled;
+            const btn = document.getElementById('husary-loop-btn');
+            const label = document.getElementById('husary-loop-label');
+            if (isLoopEnabled) {
+                label.textContent = 'تَكْرَارٌ: مُفَعَّلٌ';
+                btn.className = 'px-4 py-3.5 rounded-2xl bg-indigo-100 text-[#3730A3] border border-indigo-300 font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer';
+            } else {
+                label.textContent = 'تَكْرَارٌ: مُغْلَقٌ';
+                btn.className = 'px-4 py-3.5 rounded-2xl bg-white hover:bg-indigo-50 text-[#1E1B4B] border border-indigo-200 font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer';
+            }
+        }
+
+        function setHusarySpeed(rate) {
+            husaryAudio.playbackRate = rate;
+            const slowBtn = document.getElementById('speed-slow-btn');
+            const normalBtn = document.getElementById('speed-normal-btn');
+            if (rate === 0.75) {
+                slowBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#3730A3] text-white transition cursor-pointer';
+                normalBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition cursor-pointer';
+            } else {
+                normalBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#3730A3] text-white transition cursor-pointer';
+                slowBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold text-indigo-700 hover:bg-indigo-50 transition cursor-pointer';
+            }
+        }
+
+        function seekHusary(event) {
+            const track = document.getElementById('husary-progress-track');
+            const rect = track.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+            if (husaryAudio.duration) {
+                husaryAudio.currentTime = ratio * husaryAudio.duration;
+            }
+        }
+
+        function loadLocalHusaryFallback(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const statusEl = document.getElementById('husary-status');
+            try {
+                const url = URL.createObjectURL(file);
+                husaryAudio.src = url;
+                husaryAudio.load();
+                statusEl.textContent = '✅ تَمَّ تَحْمِيلُ المَقْطَعِ البَدِيلِ: ' + file.name;
+                statusEl.className = 'text-center text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl py-2 px-3';
+                statusEl.classList.remove('hidden');
+            } catch (e) {
+                statusEl.textContent = '⚠️ تَعَذَّرَ تَحْمِيلُ المَلَفِّ.';
+                statusEl.classList.remove('hidden');
+            }
+        }
+
+        husaryAudio.addEventListener('loadedmetadata', () => {
+            document.getElementById('husary-duration').textContent = formatTime(husaryAudio.duration);
+        });
+
+        husaryAudio.addEventListener('timeupdate', () => {
+            if (!husaryAudio.duration) return;
+            const pct = (husaryAudio.currentTime / husaryAudio.duration) * 100;
+            document.getElementById('husary-progress-fill').style.width = pct + '%';
+            document.getElementById('husary-current-time').textContent = formatTime(husaryAudio.currentTime);
+        });
+
+        // Auto-light next star when Husary audio finishes playing
+        husaryAudio.addEventListener('ended', () => {
+            updateHusaryPlayUI(false);
+            document.getElementById('husary-progress-fill').style.width = '100%';
+            for (let i = 1; i <= 3; i++) {
+                if (!completedStars.has(i)) {
+                    setStarState(i, true);
+                    break;
+                }
+            }
+        });
+
+        function setStarState(step, active) {
+            const btn = document.getElementById('star-btn-' + step);
+            if (!btn) return;
+            const numAr = step === 1 ? '١' : step === 2 ? '٢' : '٣';
+            if (active) {
+                completedStars.add(step);
+                btn.className = 'px-5 py-3 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white font-bold text-base shadow-md transition-all duration-200 cursor-pointer min-w-[125px]';
+                btn.textContent = '⭐ المَرَّةُ ' + numAr;
+            } else {
+                completedStars.delete(step);
+                btn.className = 'px-5 py-3 rounded-2xl border-2 border-indigo-200 bg-indigo-50/50 text-[#1E1B4B] font-bold text-base transition-all duration-200 hover:border-[#4F46E5] cursor-pointer min-w-[125px]';
+                btn.textContent = '☆ المَرَّةُ ' + numAr;
+            }
+            updateStarFeedback();
+        }
+
+        function toggleStar(step) {
+            setStarState(step, !completedStars.has(step));
+        }
+
+        function updateStarFeedback() {
+            const fb = document.getElementById('star-feedback');
+            const cel = document.getElementById('star-celebration');
+            const count = completedStars.size;
+            if (count === 0) {
+                fb.textContent = '';
+                cel.classList.add('hidden');
+            } else if (count === 1) {
+                fb.textContent = 'بِدَايَةٌ رَائِعَةٌ! بَقِيَتْ مَرَّتَانِ.';
+                cel.classList.add('hidden');
+            } else if (count === 2) {
+                fb.textContent = 'أَحْسَنْتَ! مَرَّةٌ وَاحِدَةٌ أَخِيرَةٌ فَقَطْ.';
+                cel.classList.add('hidden');
+            } else {
+                fb.textContent = '';
+                cel.classList.remove('hidden');
+            }
+        }
+
+        function resetStars() {
+            [1, 2, 3].forEach(i => setStarState(i, false));
+        }
+
+        /* ---------------------------------------------------------
+           5. Progressive 4-Question Interactive Quiz
+           --------------------------------------------------------- */
+        const quizQuestions = [
+            {
+                question: 'أَيْنَ نَضَعُ طَرَفَ اللِّسَانِ عِنْدَ نُطْقِ حَرْفِ (ذ) فِي كَلِمَةِ «أَعُوذُ»؟',
+                options: [
+                    { text: 'عَلَى أَطْرَافِ الأَسْنَانِ العُلْيَا بِلُطْفٍ', isCorrect: true },
+                    { text: 'خَلْفَ الأَسْنَانِ مِثْلَ حَرْفِ الزَّايِ (ز)', isCorrect: false },
+                    { text: 'إِخْرَاجُ اللِّسَانِ كَثِيراً خَارِجَ الفَمِ', isCorrect: false }
+                ],
+                correctExp: 'أَحْسَنْتَ! نَضَعُ طَرَفَ اللِّسَانِ عَلَى أَطْرَافِ الأَسْنَانِ العُلْيَا بِلُطْفٍ.',
+                wrongExp: 'انْتَبِهْ! الصَّحِيحُ هُوَ وَضْعُ طَرَفِ اللِّسَانِ عَلَى أَطْرَافِ الأَسْنَانِ العُلْيَا بِلُطْفٍ.'
+            },
+            {
+                question: 'أَيُّ نُطْقٍ هُوَ الصَّحِيحُ لِلكَلِمَةِ الأُولَى فِي الِاسْتِعَاذَةِ؟',
+                options: [
+                    { text: 'أَعُوزُ', isCorrect: false, isQuran: true },
+                    { text: 'أَعُوذُ', isCorrect: true, isQuran: true },
+                    { text: 'أَعُودُ', isCorrect: false, isQuran: true }
+                ],
+                correctExp: 'مُمْتَازٌ! «أَعُوذُ» بِحَرْفِ الذَّالِ (ذ).',
+                wrongExp: 'حَاوِلْ تَذَكُّرَ الحَرْفِ: الصَّحِيحُ هُوَ «أَعُوذُ» بِحَرْفِ الذَّالِ (ذ).'
+            },
+            {
+                question: 'مَا صِفَةُ حَرْفِ (ط) فِي كَلِمَةِ «الشَّيْطَانِ»؟',
+                options: [
+                    { text: 'مُفَخَّمٌ وَقَوِيٌّ يَمْلَأُ الفَمَ', isCorrect: true },
+                    { text: 'مُرَقَّقٌ وَخَفِيفٌ مِثْلَ التَّاءِ (ت)', isCorrect: false }
+                ],
+                correctExp: 'رَائِعٌ! حَرْفُ (ط) مُفَخَّمٌ وَقَوِيٌّ يَمْلَأُ الفَمَ.',
+                wrongExp: 'لَا، حَرْفُ (ط) مُفَخَّمٌ وَقَوِيٌّ وَلَيْسَ خَفِيفاً مِثْلَ التَّاءِ.'
+            },
+            {
+                question: 'اخْتَرِ الِاسْتِعَاذَةَ الصَّحِيحَةَ بِدُونِ أَخْطَاءِ نُطْقٍ:',
+                options: [
+                    { text: 'أَعُوزُ بِاللَّهِ مِنَ الشَّيْتَانِ الرَّجِيمِ', isCorrect: false, isQuran: true },
+                    { text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْتَانِ الرَّجِيمِ', isCorrect: false, isQuran: true },
+                    { text: 'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ', isCorrect: true, isQuran: true }
+                ],
+                correctExp: 'بَارَكَ اللَّهُ فِيكَ! «أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ» بِالذَّالِ وَالطَّاءِ.',
+                wrongExp: 'الصَّحِيحُ هُوَ: «أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ».'
+            }
+        ];
+
+        const arNumbers = ['١', '٢', '٣', '٤'];
+        let currentQIndex = 0;
+        let quizScore = 0;
+        let hasAnsweredCurrent = false;
+
+        function renderQuizQuestion() {
+            const q = quizQuestions[currentQIndex];
+            hasAnsweredCurrent = false;
+
+            document.getElementById('quiz-progress-badge').textContent = `السُّؤَالُ ${arNumbers[currentQIndex]} مِنْ ٤`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const optionsBox = document.getElementById('quiz-options-box');
+            optionsBox.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = 'quiz-opt-' + idx;
+                btn.onclick = () => selectQuizOption(idx);
+                const fontStyle = opt.isQuran ? 'quran-text text-2xl' : 'text-sm sm:text-base';
+                btn.className = `w-full text-right py-3.5 px-5 rounded-2xl bg-[#F4F6FD] hover:bg-indigo-100/80 border-2 border-indigo-100 text-[#1E1B4B] font-bold ${fontStyle} transition-all cursor-pointer`;
+                btn.textContent = opt.text;
+                optionsBox.appendChild(btn);
+            });
+
+            const fbBox = document.getElementById('quiz-feedback-box');
+            fbBox.classList.add('hidden');
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.classList.add('hidden');
+            nextBtn.textContent = currentQIndex === quizQuestions.length - 1 ? 'عَرْضُ النَّتِيجَةِ 🏆' : 'السُّؤَالُ التَّالِي ⬅️';
+        }
+
+        function selectQuizOption(idx) {
+            if (hasAnsweredCurrent) return;
+            hasAnsweredCurrent = true;
+
+            const q = quizQuestions[currentQIndex];
+            const chosen = q.options[idx];
+            const btn = document.getElementById('quiz-opt-' + idx);
+            const fbBox = document.getElementById('quiz-feedback-box');
+
+            if (chosen.isCorrect) {
+                quizScore++;
+                btn.className = btn.className.replace('bg-[#F4F6FD] hover:bg-indigo-100/80 border-indigo-100 text-[#1E1B4B]', 'bg-emerald-500 border-emerald-600 text-white shadow-sm');
+                fbBox.textContent = '✅ ' + q.correctExp;
+                fbBox.className = 'rounded-2xl p-4 text-sm font-bold leading-relaxed bg-emerald-50 border border-emerald-200 text-emerald-800';
+            } else {
+                btn.className = btn.className.replace('bg-[#F4F6FD] hover:bg-indigo-100/80 border-indigo-100 text-[#1E1B4B]', 'bg-red-500 border-red-600 text-white shadow-sm');
+                fbBox.textContent = '❌ ' + q.wrongExp;
+                fbBox.className = 'rounded-2xl p-4 text-sm font-bold leading-relaxed bg-red-50 border border-red-200 text-red-800';
+            }
+
+            fbBox.classList.remove('hidden');
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            if (currentQIndex < quizQuestions.length - 1) {
+                currentQIndex++;
+                renderQuizQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            document.getElementById('quiz-progress-badge').textContent = 'النَّتِيجَةُ النِّهَائِيَّةُ';
+            document.getElementById('final-score-num').textContent = quizScore;
+
+            const titleEl = document.getElementById('final-eval-title');
+            const descEl = document.getElementById('final-eval-desc');
+
+            if (quizScore === 4) {
+                titleEl.textContent = 'مُمْتَازٌ جِدّاً! نَتِيجَةٌ كَامِلَةٌ 🏆';
+                descEl.textContent = 'لَقَدْ أَتْقَنْتَ قَوَاعِدَ الِاسْتِعَاذَةِ بِبَرَاعَةٍ. اسْتَمِرَّ فِي التَّدْرِيبِ مَعَ تِلَاوَةِ الشَّيْخِ الحُصَرِيِّ!';
+            } else if (quizScore >= 2) {
+                titleEl.textContent = 'أَحْسَنْتَ! أَدَاءٌ جَيِّدٌ جِدّاً 👏';
+                descEl.textContent = 'أَنْتَ عَلَى الطَّرِيقِ الصَّحِيحِ. رَاجِعِ البِطَاقَتَيْنِ وَأَعِدِ الِاخْتِبَارَ لِتَحْقِيقِ ٤ مِنْ ٤!';
+            } else {
+                titleEl.textContent = 'بِدَايَةٌ طَيِّبَةٌ! لَا تَتَوَقَّفْ 💪';
+                descEl.textContent = 'اسْتَمِعْ إِلَى الشَّيْخِ الحُصَرِيِّ وَرَاجِعْ مَخْرَجَ (ذ) وَتَفْخِيمَ (ط)، ثُمَّ جَرِّبِ الِاخْتِبَارَ مَرَّةً أُخْرَى.';
+            }
+
+            document.getElementById('quiz-result-box').classList.remove('hidden');
+        }
+
+        function restartQuiz() {
+            currentQIndex = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // Initialize Quiz on Window Load
+        window.onload = function () {
+            renderQuizQuestion();
+        };
+    </script>
+</body>
+</html>
